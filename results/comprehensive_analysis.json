@@ -1,0 +1,129 @@
+{
+  "timestamp": "2026-03-28T10:54:37.001052",
+  "method_statistics": [
+    {
+      "method": "baseline",
+      "n": 20,
+      "mean_auroc": 0.6794072600000001,
+      "std_auroc": 0.07827278983771448,
+      "se_auroc": 0.017502327886568428,
+      "ci_95_low": 0.642774466725271,
+      "ci_95_high": 0.7160400532747291,
+      "inversion_count": 6,
+      "inversion_rate": 0.3,
+      "inversion_ci_95": [
+        0.1454772448676043,
+        0.5189728183535235
+      ],
+      "best_auroc": 0.8257592333333333,
+      "worst_auroc": 0.5234231666666667,
+      "median_auroc": 0.6759701499999999,
+      "auroc_iqr": [
+        0.6229077666666667,
+        0.7231694083333333
+      ]
+    },
+    {
+      "method": "energy_margin",
+      "n": 20,
+      "mean_auroc": 0.6812180833333333,
+      "std_auroc": 0.06330403174583156,
+      "se_auroc": 0.014155211823348404,
+      "ci_95_low": 0.6515908844918202,
+      "ci_95_high": 0.7108452821748464,
+      "inversion_count": 4,
+      "inversion_rate": 0.2,
+      "inversion_ci_95": [
+        0.08065766257979806,
+        0.41601743225189364
+      ],
+      "best_auroc": 0.7482069666666666,
+      "worst_auroc": 0.5150257666666667,
+      "median_auroc": 0.7087461666666667,
+      "auroc_iqr": [
+        0.666183975,
+        0.7222443166666668
+      ]
+    },
+    {
+      "method": "outlier_exposure",
+      "n": 20,
+      "mean_auroc": 0.6928616150000001,
+      "std_auroc": 0.05622880468382512,
+      "se_auroc": 0.012573142956659154,
+      "ci_95_low": 0.666545724352198,
+      "ci_95_high": 0.7191775056478021,
+      "inversion_count": 4,
+      "inversion_rate": 0.2,
+      "inversion_ci_95": [
+        0.08065766257979806,
+        0.41601743225189364
+      ],
+      "best_auroc": 0.7873915666666667,
+      "worst_auroc": 0.5604358333333332,
+      "median_auroc": 0.6925862833333333,
+      "auroc_iqr": [
+        0.6746222166666667,
+        0.7406133333333333
+      ]
+    },
+    {
+      "method": "odin",
+      "n": 20,
+      "mean_auroc": 0.6354734833333333,
+      "std_auroc": 0.08432727331304252,
+      "se_auroc": 0.018856151548516695,
+      "ci_95_low": 0.5960071045687194,
+      "ci_95_high": 0.6749398620979472,
+      "inversion_count": 0,
+      "inversion_rate": 0.0,
+      "inversion_ci_95": [
+        0,
+        0.16112515805281938
+      ],
+      "best_auroc": 0.8027480333333333,
+      "worst_auroc": 0.5198663333333333,
+      "median_auroc": 0.6138726999999999,
+      "auroc_iqr": [
+        0.571852875,
+        0.7012240166666667
+      ]
+    }
+  ],
+  "significance_tests": [
+    {
+      "test": "wilcoxon_signed_rank",
+      "n_pairs": 20,
+      "statistic": 101.0,
+      "p_value": 0.8983173370361328,
+      "significant_at_005": "False",
+      "cohens_d": -0.01737554047370889,
+      "effect_size_interpretation": "negligible",
+      "mean_diff": -0.0018108233333333334,
+      "diff_ci_95": "[-0.04513127  0.04347196]"
+    },
+    {
+      "test": "wilcoxon_signed_rank",
+      "n_pairs": 20,
+      "statistic": 87.0,
+      "p_value": 0.5216732025146484,
+      "significant_at_005": "False",
+      "cohens_d": -0.12417823621054391,
+      "effect_size_interpretation": "negligible",
+      "mean_diff": -0.013454354999999984,
+      "diff_ci_95": "[-0.05942137  0.03375487]"
+    },
+    {
+      "test": "wilcoxon_signed_rank",
+      "n_pairs": 20,
+      "statistic": 66.0,
+      "p_value": 0.15364646911621094,
+      "significant_at_005": "False",
+      "cohens_d": 0.36321587488384577,
+      "effect_size_interpretation": "small",
+      "mean_diff": 0.04393377666666667,
+      "diff_ci_95": "[-0.00720683  0.096172  ]"
+    }
+  ],
+  "latex_table": "\n\\begin{table}[h]\n\\centering\n\\caption{Method Comparison on CIRA-CIC-DoHBrw Dataset ($n=10$ seeds)}\n\\label{tab:methods}\n\\begin{tabular}{lcccc}\n\\toprule\nMethod & AUROC & 95\\% CI & Inversion & $p$-value \\\n\\midrule\nBaseline & 0.679 & [0.643, 0.716] & 6/20 (30\\%) & -- \\\\\nEnergy Margin & 0.681 & [0.652, 0.711] & 4/20 (20\\%) & 0.8983 \\\\\nOutlier Exposure & 0.693 & [0.667, 0.719] & 4/20 (20\\%) & 0.5217 \\\\\nOdin & 0.635 & [0.596, 0.675] & 0/20 (0\\%) & 0.1536 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}"
+}

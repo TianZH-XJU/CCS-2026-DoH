@@ -1,0 +1,168 @@
+{
+  "xgb_val": {
+    "accuracy": 1.0,
+    "auc": 1.0,
+    "f1": 1.0
+  },
+  "mlp_val": {
+    "accuracy": 0.9906666666666667,
+    "auc": 0.9999998888888889,
+    "f1": 0.990578734858681
+  },
+  "xgb_test": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "auc": 1.0,
+    "aupr": 1.0,
+    "tpr@1%fpr": 1.0,
+    "tpr@5%fpr": 1.0,
+    "tpr@10%fpr": 1.0
+  },
+  "mlp_test": {
+    "accuracy": 0.9863106796116505,
+    "precision": 1.0,
+    "recall": 0.9756896551724138,
+    "f1": 0.9876952613666113,
+    "auc": 1.0,
+    "aupr": 0.9999999999999999,
+    "tpr@1%fpr": 0.0,
+    "tpr@5%fpr": 1.0,
+    "tpr@10%fpr": 1.0
+  },
+  "shift_resolver": {
+    "adguard": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "auc": 1.0,
+      "aupr": 1.0,
+      "tpr@1%fpr": 1.0,
+      "tpr@5%fpr": 1.0,
+      "tpr@10%fpr": 1.0
+    },
+    "google": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "auc": 1.0,
+      "aupr": 1.0,
+      "tpr@1%fpr": 1.0,
+      "tpr@5%fpr": 1.0,
+      "tpr@10%fpr": 1.0
+    },
+    "cloudflare": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "auc": 1.0,
+      "aupr": 1.0,
+      "tpr@1%fpr": 1.0,
+      "tpr@5%fpr": 1.0,
+      "tpr@10%fpr": 1.0
+    },
+    "quad9": {
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "auc": NaN,
+      "aupr": 0.0,
+      "tpr@1%fpr": NaN,
+      "tpr@5%fpr": NaN,
+      "tpr@10%fpr": NaN
+    }
+  },
+  "shift_tool": {
+    "dns2tcp": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "auc": NaN,
+      "aupr": 1.0,
+      "tpr@1%fpr": 0.0,
+      "tpr@5%fpr": 0.0,
+      "tpr@10%fpr": 0.0
+    },
+    "benign": {
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "auc": NaN,
+      "aupr": 0.0,
+      "tpr@1%fpr": NaN,
+      "tpr@5%fpr": NaN,
+      "tpr@10%fpr": NaN
+    },
+    "iodine": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "auc": NaN,
+      "aupr": 1.0,
+      "tpr@1%fpr": 0.0,
+      "tpr@5%fpr": 0.0,
+      "tpr@10%fpr": 0.0
+    },
+    "dnstt": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "auc": NaN,
+      "aupr": 1.0,
+      "tpr@1%fpr": 0.0,
+      "tpr@5%fpr": 0.0,
+      "tpr@10%fpr": 0.0
+    },
+    "tuns": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "auc": NaN,
+      "aupr": 1.0,
+      "tpr@1%fpr": 0.0,
+      "tpr@5%fpr": 0.0,
+      "tpr@10%fpr": 0.0
+    },
+    "tcp-over-dns": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "auc": NaN,
+      "aupr": 1.0,
+      "tpr@1%fpr": 0.0,
+      "tpr@5%fpr": 0.0,
+      "tpr@10%fpr": 0.0
+    }
+  },
+  "ood_xgb": {
+    "auroc": 0.4970815873015873,
+    "aupr": 0.593641873287647,
+    "fpr95": 1.0
+  },
+  "ood_mlp": {
+    "auroc": 0.2606429166666666,
+    "aupr": 0.37291407849868063,
+    "fpr95": 0.9873015873015873
+  },
+  "sircap_test": {
+    "accuracy": 0.989126213592233,
+    "auc": 1.0,
+    "f1": 0.9902506963788301
+  },
+  "ood_sircap": {
+    "auroc": 0.9167572619047619,
+    "aupr": 0.8095559779288197,
+    "fpr95": 0.16031746031746033
+  }
+}

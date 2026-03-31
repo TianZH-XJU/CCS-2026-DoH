@@ -1,0 +1,94 @@
+{
+  "mahalanobis": [
+    {
+      "method": "mahalanobis",
+      "auroc": 0.24833313333333334,
+      "aupr": 0.2561186652912502,
+      "fpr95": 0.9438,
+      "energy_gap": -0.024158000946044922,
+      "energy_inverted": false,
+      "seed": 42
+    },
+    {
+      "method": "mahalanobis",
+      "auroc": 0.2396056,
+      "aupr": 0.2543033891799172,
+      "fpr95": 0.9336,
+      "energy_gap": -0.005138874053955078,
+      "energy_inverted": false,
+      "seed": 123
+    },
+    {
+      "method": "mahalanobis",
+      "auroc": 0.23375586666666665,
+      "aupr": 0.25279960930035206,
+      "fpr95": 0.9418,
+      "energy_gap": -0.025441646575927734,
+      "energy_inverted": false,
+      "seed": 456
+    },
+    {
+      "method": "mahalanobis",
+      "auroc": 0.23368366666666668,
+      "aupr": 0.2541846838309585,
+      "fpr95": 0.9098,
+      "energy_gap": 0.0037326812744140625,
+      "energy_inverted": true,
+      "seed": 789
+    },
+    {
+      "method": "mahalanobis",
+      "auroc": 0.2553544,
+      "aupr": 0.25828197154150684,
+      "fpr95": 0.9334,
+      "energy_gap": 0.008358478546142578,
+      "energy_inverted": true,
+      "seed": 1024
+    },
+    {
+      "method": "mahalanobis",
+      "auroc": 0.20960886666666667,
+      "aupr": 0.24813382503583414,
+      "fpr95": 0.9204,
+      "energy_gap": -0.008739471435546875,
+      "energy_inverted": false,
+      "seed": 2024
+    },
+    {
+      "method": "mahalanobis",
+      "auroc": 0.2455963333333333,
+      "aupr": 0.2560214622060182,
+      "fpr95": 0.9144,
+      "energy_gap": 0.014725685119628906,
+      "energy_inverted": true,
+      "seed": 3000
+    },
+    {
+      "method": "mahalanobis",
+      "auroc": 0.22313373333333336,
+      "aupr": 0.25109071999432375,
+      "fpr95": 0.9382,
+      "energy_gap": -0.00213623046875,
+      "energy_inverted": false,
+      "seed": 4000
+    },
+    {
+      "method": "mahalanobis",
+      "auroc": 0.24596579999999998,
+      "aupr": 0.2564076860043033,
+      "fpr95": 0.9022,
+      "energy_gap": -0.0014309883117675781,
+      "energy_inverted": false,
+      "seed": 5000
+    },
+    {
+      "method": "mahalanobis",
+      "auroc": 0.22342586666666664,
+      "aupr": 0.25187052146577765,
+      "fpr95": 0.912,
+      "energy_gap": 0.00783538818359375,
+      "energy_inverted": true,
+      "seed": 6000
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "dnstt": {
+    "baseline": [
+      {
+        "auroc": 0.6392755,
+        "energy_gap": -0.01012563705444336,
+        "energy_inverted": false,
+        "id_energy_mean": -6.693345546722412,
+        "ood_energy_mean": -6.683219909667969,
+        "seed": 42
+      },
+      {
+        "auroc": 0.7107774,
+        "energy_gap": 0.012178897857666016,
+        "energy_inverted": true,
+        "id_energy_mean": -5.961824417114258,
+        "ood_energy_mean": -5.974003314971924,
+        "seed": 123
+      },
+      {
+        "auroc": 0.6248919000000001,
+        "energy_gap": -0.011028766632080078,
+        "energy_inverted": false,
+        "id_energy_mean": -7.072401523590088,
+        "ood_energy_mean": -7.061372756958008,
+        "seed": 456
+      }
+    ],
+    "outlier_exposure": [
+      {
+        "auroc": 0.7748528000000001,
+        "energy_gap": -0.4065842628479004,
+        "energy_inverted": false,
+        "id_energy_mean": -5.565730571746826,
+        "ood_energy_mean": -5.159146308898926,
+        "seed": 42
+      },
+      {
+        "auroc": 0.7322256,
+        "energy_gap": -0.09567642211914062,
+        "energy_inverted": false,
+        "id_energy_mean": -5.998449325561523,
+        "ood_energy_mean": -5.902772903442383,
+        "seed": 123
+      },
+      {
+        "auroc": 0.7195317999999999,
+        "energy_gap": -0.30970191955566406,
+        "energy_inverted": false,
+        "id_energy_mean": -5.81737756729126,
+        "ood_energy_mean": -5.507675647735596,
+        "seed": 456
+      }
+    ]
+  },
+  "tcp-over-dns": {
+    "baseline": [
+      {
+        "auroc": 0.7093222999999999,
+        "energy_gap": -0.004792690277099609,
+        "energy_inverted": false,
+        "id_energy_mean": -6.044226169586182,
+        "ood_energy_mean": -6.039433479309082,
+        "seed": 42
+      },
+      {
+        "auroc": 0.9113460999999999,
+        "energy_gap": -0.023922443389892578,
+        "energy_inverted": false,
+        "id_energy_mean": -6.819736003875732,
+        "ood_energy_mean": -6.79581356048584,
+        "seed": 123
+      },
+      {
+        "auroc": 0.8614743,
+        "energy_gap": -0.041672706604003906,
+        "energy_inverted": false,
+        "id_energy_mean": -6.4737677574157715,
+        "ood_energy_mean": -6.432095050811768,
+        "seed": 456
+      }
+    ],
+    "outlier_exposure": [
+      {
+        "auroc": 0.7228489,
+        "energy_gap": 0.0022878646850585938,
+        "energy_inverted": true,
+        "id_energy_mean": -5.420694351196289,
+        "ood_energy_mean": -5.422982215881348,
+        "seed": 42
+      },
+      {
+        "auroc": 0.7418385999999999,
+        "energy_gap": -0.36088991165161133,
+        "energy_inverted": false,
+        "id_energy_mean": -5.624241352081299,
+        "ood_energy_mean": -5.2633514404296875,
+        "seed": 123
+      },
+      {
+        "auroc": 0.8608101,
+        "energy_gap": -0.465728759765625,
+        "energy_inverted": false,
+        "id_energy_mean": -6.040750026702881,
+        "ood_energy_mean": -5.575021266937256,
+        "seed": 456
+      }
+    ]
+  },
+  "tuns": {
+    "baseline": [
+      {
+        "auroc": 0.5834608,
+        "energy_gap": 0.006961345672607422,
+        "energy_inverted": true,
+        "id_energy_mean": -7.383180618286133,
+        "ood_energy_mean": -7.39014196395874,
+        "seed": 42
+      },
+      {
+        "auroc": 0.7299019000000001,
+        "energy_gap": -0.014084339141845703,
+        "energy_inverted": false,
+        "id_energy_mean": -6.942575931549072,
+        "ood_energy_mean": -6.928491592407227,
+        "seed": 123
+      },
+      {
+        "auroc": 0.6236774,
+        "energy_gap": 0.011014938354492188,
+        "energy_inverted": true,
+        "id_energy_mean": -6.358088970184326,
+        "ood_energy_mean": -6.369103908538818,
+        "seed": 456
+      }
+    ],
+    "outlier_exposure": [
+      {
+        "auroc": 0.752896,
+        "energy_gap": 0.041106224060058594,
+        "energy_inverted": true,
+        "id_energy_mean": -6.190963268280029,
+        "ood_energy_mean": -6.232069492340088,
+        "seed": 42
+      },
+      {
+        "auroc": 0.7055465000000001,
+        "energy_gap": 0.07698869705200195,
+        "energy_inverted": true,
+        "id_energy_mean": -5.399653911590576,
+        "ood_energy_mean": -5.476642608642578,
+        "seed": 123
+      },
+      {
+        "auroc": 0.7974834000000001,
+        "energy_gap": -0.15731191635131836,
+        "energy_inverted": false,
+        "id_energy_mean": -6.115717887878418,
+        "ood_energy_mean": -5.9584059715271,
+        "seed": 456
+      }
+    ]
+  },
+  "dns2tcp": {
+    "baseline": [
+      {
+        "auroc": 0.5863685,
+        "energy_gap": 0.008244514465332031,
+        "energy_inverted": true,
+        "id_energy_mean": -6.786454677581787,
+        "ood_energy_mean": -6.794699192047119,
+        "seed": 42
+      },
+      {
+        "auroc": 0.6147028,
+        "energy_gap": 0.011713504791259766,
+        "energy_inverted": true,
+        "id_energy_mean": -5.745619297027588,
+        "ood_energy_mean": -5.757332801818848,
+        "seed": 123
+      },
+      {
+        "auroc": 0.5856659000000001,
+        "energy_gap": 0.005291938781738281,
+        "energy_inverted": true,
+        "id_energy_mean": -6.230158805847168,
+        "ood_energy_mean": -6.235450744628906,
+        "seed": 456
+      }
+    ],
+    "outlier_exposure": [
+      {
+        "auroc": 0.6549498,
+        "energy_gap": 0.254852294921875,
+        "energy_inverted": true,
+        "id_energy_mean": -5.829038143157959,
+        "ood_energy_mean": -6.083890438079834,
+        "seed": 42
+      },
+      {
+        "auroc": 0.6340394,
+        "energy_gap": 0.15449857711791992,
+        "energy_inverted": true,
+        "id_energy_mean": -5.7180891036987305,
+        "ood_energy_mean": -5.87258768081665,
+        "seed": 123
+      },
+      {
+        "auroc": 0.6551627,
+        "energy_gap": 0.2596917152404785,
+        "energy_inverted": true,
+        "id_energy_mean": -6.054594993591309,
+        "ood_energy_mean": -6.314286708831787,
+        "seed": 456
+      }
+    ]
+  },
+  "iodine": {
+    "baseline": [
+      {
+        "auroc": 0.6258821999999999,
+        "energy_gap": -0.015697002410888672,
+        "energy_inverted": false,
+        "id_energy_mean": -6.289403438568115,
+        "ood_energy_mean": -6.273706436157227,
+        "seed": 42
+      },
+      {
+        "auroc": 0.6646231,
+        "energy_gap": -0.032038211822509766,
+        "energy_inverted": false,
+        "id_energy_mean": -7.327225685119629,
+        "ood_energy_mean": -7.295187473297119,
+        "seed": 123
+      },
+      {
+        "auroc": 0.5255656,
+        "energy_gap": -0.006503105163574219,
+        "energy_inverted": false,
+        "id_energy_mean": -6.992404460906982,
+        "ood_energy_mean": -6.985901355743408,
+        "seed": 456
+      }
+    ],
+    "outlier_exposure": [
+      {
+        "auroc": 0.8181164999999999,
+        "energy_gap": -0.822873592376709,
+        "energy_inverted": false,
+        "id_energy_mean": -6.060582160949707,
+        "ood_energy_mean": -5.237708568572998,
+        "seed": 42
+      },
+      {
+        "auroc": 0.8235535,
+        "energy_gap": -0.8118338584899902,
+        "energy_inverted": false,
+        "id_energy_mean": -5.545880317687988,
+        "ood_energy_mean": -4.734046459197998,
+        "seed": 123
+      },
+      {
+        "auroc": 0.8416262,
+        "energy_gap": -1.1005511283874512,
+        "energy_inverted": false,
+        "id_energy_mean": -6.04868221282959,
+        "ood_energy_mean": -4.948131084442139,
+        "seed": 456
+      }
+    ]
+  }
+}

@@ -1,0 +1,790 @@
+{
+  "baseline": [
+    {
+      "auroc": 0.7162699333333333,
+      "aupr": 0.5038942151001493,
+      "fpr95": 0.9314,
+      "energy_gap": -0.022512435913085938,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 42,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.6801165666666666,
+      "aupr": 0.29068605722097673,
+      "fpr95": 0.9866,
+      "energy_gap": 0.015228748321533203,
+      "energy_inverted": true,
+      "flipped": true,
+      "seed": 123,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.6389303333333334,
+      "aupr": 0.4389622446408041,
+      "fpr95": 0.8518,
+      "energy_gap": -0.007245063781738281,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 456,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.7655685999999999,
+      "aupr": 0.5894813391052252,
+      "fpr95": 0.7708,
+      "energy_gap": -0.02112865447998047,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 789,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.6709650666666667,
+      "aupr": 0.2778207748037572,
+      "fpr95": 0.9066,
+      "energy_gap": 0.022838592529296875,
+      "energy_inverted": true,
+      "flipped": true,
+      "seed": 1024,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.6911311666666667,
+      "aupr": 0.5283005787164801,
+      "fpr95": 0.8808,
+      "energy_gap": -0.018642902374267578,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 2024,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.6196622666666666,
+      "aupr": 0.43056175489020504,
+      "fpr95": 0.9978,
+      "energy_gap": -0.009455204010009766,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 3000,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.6239896,
+      "aupr": 0.41907960814042877,
+      "fpr95": 0.9868,
+      "energy_gap": -0.0007319450378417969,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 4000,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.6984026333333333,
+      "aupr": 0.4816956845550252,
+      "fpr95": 0.8152,
+      "energy_gap": -0.013684749603271484,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 5000,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.5987352,
+      "aupr": 0.41828574791386475,
+      "fpr95": 0.7492,
+      "energy_gap": -0.003972530364990234,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 6000,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.8257592333333333,
+      "aupr": 0.23936714707187456,
+      "fpr95": 0.9338,
+      "energy_gap": 0.023190021514892578,
+      "energy_inverted": true,
+      "flipped": true,
+      "seed": 7000,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.8203891333333334,
+      "aupr": 0.6046426494218278,
+      "fpr95": 0.3564,
+      "energy_gap": -0.021638870239257812,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 8000,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.7487159333333333,
+      "aupr": 0.26187048663875745,
+      "fpr95": 0.9902,
+      "energy_gap": 0.024963855743408203,
+      "energy_inverted": true,
+      "flipped": true,
+      "seed": 9000,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.6718237333333333,
+      "aupr": 0.49847805101816595,
+      "fpr95": 0.779,
+      "energy_gap": -0.007402896881103516,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 10000,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.5688315666666667,
+      "aupr": 0.40024835663579084,
+      "fpr95": 0.9996,
+      "energy_gap": 0.00324249267578125,
+      "energy_inverted": true,
+      "flipped": false,
+      "seed": 11000,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.6583441,
+      "aupr": 0.44157182426178604,
+      "fpr95": 0.887,
+      "energy_gap": -0.004985332489013672,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 12000,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.7080853,
+      "aupr": 0.5024673085535377,
+      "fpr95": 0.8142,
+      "energy_gap": -0.012928485870361328,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 13000,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.6151338333333334,
+      "aupr": 0.44510070843448923,
+      "fpr95": 0.8672,
+      "energy_gap": -0.005298614501953125,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 14000,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.5234231666666667,
+      "aupr": 0.39484387891839356,
+      "fpr95": 0.9682,
+      "energy_gap": 0.0013360977172851562,
+      "energy_inverted": true,
+      "flipped": false,
+      "seed": 15000,
+      "method": "baseline"
+    },
+    {
+      "auroc": 0.7438678333333333,
+      "aupr": 0.5304035476893928,
+      "fpr95": 0.5354,
+      "energy_gap": -0.017200469970703125,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 16000,
+      "method": "baseline"
+    }
+  ],
+  "energy_margin": [
+    {
+      "auroc": 0.7080536333333334,
+      "aupr": 0.4617214226079866,
+      "fpr95": 0.4492,
+      "energy_gap": -0.07048988342285156,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 42,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.6742462333333333,
+      "aupr": 0.4300067314898135,
+      "fpr95": 0.4246,
+      "energy_gap": -0.12396097183227539,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 123,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.7205835666666668,
+      "aupr": 0.47912136592763277,
+      "fpr95": 0.4212,
+      "energy_gap": -0.16828060150146484,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 456,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.6707234666666666,
+      "aupr": 0.4352740782284962,
+      "fpr95": 0.4846,
+      "energy_gap": -0.008960723876953125,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 789,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.6315246,
+      "aupr": 0.4524968536913113,
+      "fpr95": 0.5932,
+      "energy_gap": -0.25968217849731445,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 1024,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.7332249666666666,
+      "aupr": 0.4859965027933577,
+      "fpr95": 0.412,
+      "energy_gap": -0.0953073501586914,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 2024,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.7143727666666667,
+      "aupr": 0.4826522512552476,
+      "fpr95": 0.5502,
+      "energy_gap": -0.22096967697143555,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 3000,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.6939023666666666,
+      "aupr": 0.44291591658377516,
+      "fpr95": 0.4086,
+      "energy_gap": -0.09059858322143555,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 4000,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.5150257666666667,
+      "aupr": 0.35482521097382347,
+      "fpr95": 0.6678,
+      "energy_gap": 0.10847091674804688,
+      "energy_inverted": true,
+      "flipped": false,
+      "seed": 5000,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.7191709666666667,
+      "aupr": 0.4944339234880647,
+      "fpr95": 0.5688,
+      "energy_gap": -0.1502370834350586,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 6000,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.7094387,
+      "aupr": 0.4553986786847107,
+      "fpr95": 0.392,
+      "energy_gap": -0.09602975845336914,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 7000,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.6159517666666667,
+      "aupr": 0.41872105891142364,
+      "fpr95": 0.6712,
+      "energy_gap": 0.0010399818420410156,
+      "energy_inverted": true,
+      "flipped": false,
+      "seed": 8000,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.7482069666666666,
+      "aupr": 0.5147686815650836,
+      "fpr95": 0.4244,
+      "energy_gap": -0.03890371322631836,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 9000,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.7161559000000001,
+      "aupr": 0.5077392047118076,
+      "fpr95": 0.4906,
+      "energy_gap": -0.14800167083740234,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 10000,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.7304294333333332,
+      "aupr": 0.49818827102680274,
+      "fpr95": 0.462,
+      "energy_gap": -0.19685697555541992,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 11000,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.7288377666666667,
+      "aupr": 0.48094984882506653,
+      "fpr95": 0.4234,
+      "energy_gap": -0.796410083770752,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 12000,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.7272265666666666,
+      "aupr": 0.4848461974755376,
+      "fpr95": 0.506,
+      "energy_gap": -1.003044605255127,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 13000,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.5405915,
+      "aupr": 0.40183433932247625,
+      "fpr95": 0.9838,
+      "energy_gap": 0.17365741729736328,
+      "energy_inverted": true,
+      "flipped": false,
+      "seed": 14000,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.6741292333333333,
+      "aupr": 0.44081925072614614,
+      "fpr95": 0.5048,
+      "energy_gap": -0.11631059646606445,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 15000,
+      "method": "energy_margin"
+    },
+    {
+      "auroc": 0.6525655000000001,
+      "aupr": 0.42540823949111917,
+      "fpr95": 0.5408,
+      "energy_gap": 0.09659433364868164,
+      "energy_inverted": true,
+      "flipped": false,
+      "seed": 16000,
+      "method": "energy_margin"
+    }
+  ],
+  "outlier_exposure": [
+    {
+      "auroc": 0.6812936,
+      "aupr": 0.4405510687527453,
+      "fpr95": 0.5536,
+      "energy_gap": -0.022138118743896484,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 42,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.7483899333333333,
+      "aupr": 0.5593814047735379,
+      "fpr95": 0.578,
+      "energy_gap": -0.16779661178588867,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 123,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.7873915666666667,
+      "aupr": 0.6053132408697265,
+      "fpr95": 0.4698,
+      "energy_gap": -0.42526865005493164,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 456,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.7480945,
+      "aupr": 0.509772304228285,
+      "fpr95": 0.462,
+      "energy_gap": -0.14609766006469727,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 789,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.6940746666666666,
+      "aupr": 0.49790254967623204,
+      "fpr95": 0.6966,
+      "energy_gap": -0.024994850158691406,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 1024,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.6825477333333334,
+      "aupr": 0.375014242409647,
+      "fpr95": 0.9618,
+      "energy_gap": -0.0359339714050293,
+      "energy_inverted": false,
+      "flipped": true,
+      "seed": 2024,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.7040694666666668,
+      "aupr": 0.4918218559490455,
+      "fpr95": 0.7988,
+      "energy_gap": -0.01796102523803711,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 3000,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.7723042666666666,
+      "aupr": 0.5448512942425647,
+      "fpr95": 0.4736,
+      "energy_gap": -0.13533592224121094,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 4000,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.6818577666666666,
+      "aupr": 0.46142909963737494,
+      "fpr95": 0.5586,
+      "energy_gap": -0.033730506896972656,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 5000,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.7422695333333333,
+      "aupr": 0.5136814081912592,
+      "fpr95": 0.4192,
+      "energy_gap": -0.07550573348999023,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 6000,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.6737937666666667,
+      "aupr": 0.4623672734779986,
+      "fpr95": 0.95,
+      "energy_gap": 0.02183055877685547,
+      "energy_inverted": true,
+      "flipped": false,
+      "seed": 7000,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.7031993,
+      "aupr": 0.46114067300308714,
+      "fpr95": 0.441,
+      "energy_gap": -0.003982067108154297,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 8000,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.6748983666666667,
+      "aupr": 0.4526757723747972,
+      "fpr95": 0.5208,
+      "energy_gap": -0.029640674591064453,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 9000,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.6174335666666667,
+      "aupr": 0.4363148934528883,
+      "fpr95": 0.6868,
+      "energy_gap": 0.026251792907714844,
+      "energy_inverted": true,
+      "flipped": false,
+      "seed": 10000,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.7400612666666667,
+      "aupr": 0.5274959223075737,
+      "fpr95": 0.4474,
+      "energy_gap": -0.27257442474365234,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 11000,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.6940464666666666,
+      "aupr": 0.4546908131502013,
+      "fpr95": 0.4968,
+      "energy_gap": 0.10958099365234375,
+      "energy_inverted": true,
+      "flipped": false,
+      "seed": 12000,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.5604358333333332,
+      "aupr": 0.34745455199054676,
+      "fpr95": 0.8982,
+      "energy_gap": 0.07590150833129883,
+      "energy_inverted": true,
+      "flipped": true,
+      "seed": 13000,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.6582548666666665,
+      "aupr": 0.4414551309719597,
+      "fpr95": 0.6406,
+      "energy_gap": -0.01036977767944336,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 14000,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.6911261,
+      "aupr": 0.4516877025440358,
+      "fpr95": 0.5732,
+      "energy_gap": -0.029813289642333984,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 15000,
+      "method": "outlier_exposure"
+    },
+    {
+      "auroc": 0.6016897333333332,
+      "aupr": 0.4067091001160681,
+      "fpr95": 0.9374,
+      "energy_gap": -0.0015006065368652344,
+      "energy_inverted": false,
+      "flipped": false,
+      "seed": 16000,
+      "method": "outlier_exposure"
+    }
+  ],
+  "odin": [
+    {
+      "temperature": 1,
+      "auroc": 0.6375287666666667,
+      "aupr": 0.37069173358876134,
+      "fpr95": 0.9922,
+      "flipped": true,
+      "seed": 42,
+      "method": "odin"
+    },
+    {
+      "temperature": 1,
+      "auroc": 0.5850622666666667,
+      "aupr": 0.34038038572603724,
+      "fpr95": 0.945,
+      "flipped": true,
+      "seed": 123,
+      "method": "odin"
+    },
+    {
+      "temperature": 1000,
+      "auroc": 0.6999109,
+      "aupr": 0.33647284113731135,
+      "fpr95": 0.9058,
+      "flipped": true,
+      "seed": 456,
+      "method": "odin"
+    },
+    {
+      "temperature": 1000,
+      "auroc": 0.5198663333333333,
+      "aupr": 0.39594225747238576,
+      "fpr95": 0.915,
+      "flipped": false,
+      "seed": 789,
+      "method": "odin"
+    },
+    {
+      "temperature": 1,
+      "auroc": 0.5220061333333333,
+      "aupr": 0.3659857508981272,
+      "fpr95": 0.925,
+      "flipped": true,
+      "seed": 1024,
+      "method": "odin"
+    },
+    {
+      "temperature": 10,
+      "auroc": 0.7051633666666667,
+      "aupr": 0.5670672370406017,
+      "fpr95": 0.9032,
+      "flipped": false,
+      "seed": 2024,
+      "method": "odin"
+    },
+    {
+      "temperature": 1,
+      "auroc": 0.5650904,
+      "aupr": 0.3440006298851755,
+      "fpr95": 0.9498,
+      "flipped": true,
+      "seed": 3000,
+      "method": "odin"
+    },
+    {
+      "temperature": 1,
+      "auroc": 0.6070303333333333,
+      "aupr": 0.34135250251474897,
+      "fpr95": 0.9608,
+      "flipped": true,
+      "seed": 4000,
+      "method": "odin"
+    },
+    {
+      "temperature": 10,
+      "auroc": 0.5546062333333334,
+      "aupr": 0.3257642496985592,
+      "fpr95": 0.7976,
+      "flipped": true,
+      "seed": 5000,
+      "method": "odin"
+    },
+    {
+      "temperature": 10,
+      "auroc": 0.7268987,
+      "aupr": 0.26389511145402994,
+      "fpr95": 0.8422,
+      "flipped": true,
+      "seed": 6000,
+      "method": "odin"
+    },
+    {
+      "temperature": 1000,
+      "auroc": 0.5741070333333333,
+      "aupr": 0.3866875026718111,
+      "fpr95": 0.8376,
+      "flipped": true,
+      "seed": 7000,
+      "method": "odin"
+    },
+    {
+      "temperature": 1000,
+      "auroc": 0.7736729333333333,
+      "aupr": 0.25702342468618367,
+      "fpr95": 0.9712,
+      "flipped": true,
+      "seed": 8000,
+      "method": "odin"
+    },
+    {
+      "temperature": 1,
+      "auroc": 0.5455584333333333,
+      "aupr": 0.40179489483467556,
+      "fpr95": 0.7878,
+      "flipped": false,
+      "seed": 9000,
+      "method": "odin"
+    },
+    {
+      "temperature": 1,
+      "auroc": 0.5865255666666667,
+      "aupr": 0.3392029748504708,
+      "fpr95": 0.9744,
+      "flipped": true,
+      "seed": 10000,
+      "method": "odin"
+    },
+    {
+      "temperature": 1000,
+      "auroc": 0.7353669666666667,
+      "aupr": 0.2725115472816269,
+      "fpr95": 0.8922,
+      "flipped": true,
+      "seed": 11000,
+      "method": "odin"
+    },
+    {
+      "temperature": 1000,
+      "auroc": 0.6849336333333333,
+      "aupr": 0.28025424183718833,
+      "fpr95": 0.9472,
+      "flipped": true,
+      "seed": 12000,
+      "method": "odin"
+    },
+    {
+      "temperature": 1000,
+      "auroc": 0.8027480333333333,
+      "aupr": 0.6424344260072059,
+      "fpr95": 0.613,
+      "flipped": false,
+      "seed": 13000,
+      "method": "odin"
+    },
+    {
+      "temperature": 1,
+      "auroc": 0.6677553666666667,
+      "aupr": 0.5087462297163842,
+      "fpr95": 0.8846,
+      "flipped": false,
+      "seed": 14000,
+      "method": "odin"
+    },
+    {
+      "temperature": 10,
+      "auroc": 0.5949232,
+      "aupr": 0.29954046518534516,
+      "fpr95": 0.8284,
+      "flipped": true,
+      "seed": 15000,
+      "method": "odin"
+    },
+    {
+      "temperature": 1000,
+      "auroc": 0.6207150666666666,
+      "aupr": 0.3079534359404812,
+      "fpr95": 0.9148,
+      "flipped": true,
+      "seed": 16000,
+      "method": "odin"
+    }
+  ]
+}

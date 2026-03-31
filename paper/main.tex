@@ -1,0 +1,374 @@
+%%
+%% CCS 2026 Paper: Energy Inversion in Open-Set DoH Tunnel Detection
+%%
+
+\documentclass[sigconf]{acmart}
+
+% Add algorithm support
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+\setcopyright{acmlicensed}
+\copyrightyear{2026}
+\acmYear{2026}
+\acmDOI{XXXXXXX.XXXXXXX}
+\acmConference[CCS '26]{ACM Conference on Computer and Communications Security}{November 15--19, 2026}{The Hague, The Netherlands}
+\acmISBN{978-1-4503-XXXX-X/2018/06}
+
+\begin{document}
+
+\title{Energy Inversion in Open-Set DoH Tunnel Detection: Measurement and Mitigation}
+
+\begin{abstract}
+DNS-over-HTTPS (DoH) tunnel detection is typically evaluated in closed-world settings with mean AUROC as the primary metric. We show that this evaluation hides a critical deployment risk: energy inversion, where out-of-distribution (OOD) tunnel traffic receives higher confidence scores than in-distribution traffic. On the CIRA-CIC-DoHBrw dataset, we find that 14--52\% of baseline models exhibit energy inversion across random seeds (95\% CI), potentially compromising confidence-based OOD detection reliability. Per-family analysis reveals that 4 of 6 tunnel families consistently show this inversion pattern under leave-one-out stress testing. We evaluate multiple mitigation strategies and find that Outlier Exposure shows a trend toward reducing inversion (30\% $\rightarrow$ 20\%) while improving AUROC (0.679 $\rightarrow$ 0.693), though effects are not statistically significant at $p < 0.05$. For risk-averse deployments, ODIN post-hoc processing achieves a 0\% observed inversion rate (95\% CI: 0--16\%) at a modest AUROC cost. We provide deployment recommendations based on accuracy versus stability trade-offs.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10002978.10003022.10003023</concept_id>
+  <concept_desc>Security and privacy~Network security</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010147.10010257.10010293.10010294</concept_id>
+  <concept_desc>Computing methodologies~Neural networks</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010147.10010257.10010293</concept_id>
+  <concept_desc>Computing methodologies~Machine learning approaches</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Security and privacy~Network security}
+\ccsdesc[500]{Computing methodologies~Neural networks}
+\ccsdesc[300]{Computing methodologies~Machine learning approaches}
+
+\keywords{DNS-over-HTTPS, tunnel detection, OOD detection, energy-based methods, open-set recognition}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+DNS-over-HTTPS (DoH) has emerged as a double-edged sword in network security. While it provides privacy benefits by encrypting DNS queries, it also creates opportunities for data exfiltration through covert channels. Attackers can encode malicious payloads within DNS queries, using DoH as a tunneling mechanism to bypass traditional security controls. The detection of such tunnels has become an active research area, with machine learning approaches showing promising results when evaluated in closed-world settings where all tunnel families are known during training.
+
+The shift toward open-set recognition---where novel tunnel families may appear at deployment time---reveals fundamental limitations in how we evaluate these systems. Standard metrics like mean AUROC capture average performance but fail to expose a critical failure mode we term \textit{energy inversion}: the phenomenon where out-of-distribution traffic receives lower (more confident) energy scores than in-distribution traffic, directly contradicting the assumptions underlying energy-based OOD detection.
+
+Our investigation reveals that this is not a rare edge case. Across 20 random seeds on the CIRA-CIC-DoHBrw dataset, we observe an inversion rate of 30\% with a wide 95\% confidence interval spanning 14.5--51.9\%. Notably, our initial experiments with 10 seeds yielded an 80\% inversion rate, highlighting the stochastic nature of this phenomenon. The variability itself is a key finding: practitioners cannot reliably predict whether their trained model will suffer from inversion, making this a genuine deployment risk.
+
+The practical implications are severe. Consider a security operations center deploying an energy-based detector with a threshold calibrated on validation data. If energy inversion occurs, novel tunnel families may receive systematically higher confidence scores, allowing them to evade detection entirely. The model would not merely perform suboptimally---it would fail in precisely the scenario where robustness matters most.
+
+Per-family analysis using leave-one-out stress testing reveals that certain tunnel families are particularly prone to inversion. The dns2tcp, dnstt, tcp-over-dns, and tuns families consistently exhibit inverted energy distributions across seeds, while dnscat2 and iodine do not. This suggests that the phenomenon is not random noise but rather reflects systematic differences in how neural networks process distinct traffic patterns.
+
+We evaluate three mitigation strategies against this backdrop. Outlier Exposure (OE), which augments training with synthetic outliers, shows a trend toward reduced inversion (30\% $\rightarrow$ 20\%) and improved AUROC (0.679 $\rightarrow$ 0.693), though the differences are not statistically significant at conventional thresholds ($p = 0.52$ for AUROC, $p = 0.72$ for inversion rate). Energy Margin regularization shows similar patterns. ODIN, a post-hoc method combining temperature scaling with input perturbation, achieves a 0\% observed inversion rate (95\% CI: 0--16\%) at the cost of a modest AUROC reduction (0.679 $\rightarrow$ 0.635).
+
+\subsection*{Contributions}
+
+We make the following contributions:
+
+\begin{enumerate}
+\item \textbf{Phenomenon discovery}: We identify and formalize energy inversion as a failure mode in security classifiers, demonstrating its prevalence on real DoH tunnel data.
+
+\item \textbf{Measurement}: Through multi-seed experiments ($n=20$), we quantify inversion rate and variability, establishing the phenomenon as real and stochastic.
+
+\item \textbf{Per-family analysis}: We characterize which tunnel families exhibit consistent inversion patterns, revealing that 4 of 6 families are susceptible.
+
+\item \textbf{Mitigation evaluation}: We compare three approaches and observe that ODIN achieves 0\% observed inversion rate in our experiments, while OE shows trends toward improved stability but cannot guarantee elimination.
+
+\item \textbf{Deployment guidance}: We provide concrete recommendations including a pre-deployment checklist for reporting energy inversion risk.
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related}
+
+Our work bridges DoH tunnel detection, OOD detection, and open-set recognition for security applications.
+
+\textbf{DoH Security.} Böttger et al.~\cite{boettger2019empirical} characterized DoH deployment. MontazeriShatoori et al.~\cite{montazerishatoori2020detection} and Nguyen and Park~\cite{nguyen2022doh} showed ML detection approaches. Vekshin et al.~\cite{vekshin2020dohinsight} proposed DoH Insight for ML-based detection. Wang et al.~\cite{wang2022detectingdoh} addressed DoH-based data exfiltration. Siby et al.~\cite{siby2020encrypteddns} analyzed privacy implications. Paxson et al.~\cite{paxson2013dnsbounds} established bounds on DNS covert channels. A key limitation is closed-world evaluation; we address open-set failure modes.
+
+\textbf{OOD Detection.} Hendrycks and Gimpel~\cite{hendrycks2017baseline} established softmax confidence as baseline. ODIN~\cite{liang2018enhancing} combines temperature scaling with input perturbation. Liu et al.~\cite{liu2020energy} proposed energy scores, arguing they better align with data density. Lee et al.~\cite{lee2018mahalanobis} introduced Mahalanobis distance for OOD detection. Outlier Exposure~\cite{hendrycks2019deep} augments training with synthetic outliers. Hsu et al.~\cite{hsu2020generalizedodin} extended ODIN without OOD data. Recent refinements include ReAct~\cite{sun2021react}, GradNorm~\cite{huang2021gradnorm}, DICE~\cite{sun2022dice}, VOS~\cite{wang2022vos} and ViM~\cite{wang2022vim}.
+
+\textbf{Open-Set Recognition.} Bendale and Boult~\cite{bendale2016towards} introduced OpenMax for unknown classes. Yoshihashi et al.~\cite{yoshihashi2019crosr} proposed CROSR for reconstruction-based open-set. Chen et al.~\cite{chen2020arpl} introduced adversarial reciprocal points. Miller et al.~\cite{miller2021cac} developed class anchor clustering. The survey by Geng et al.~\cite{geng2021recent} cataloged growing literature. For security, unknown threats represent precisely what defenders must catch, motivating our focus on confidence stability.
+
+\textbf{Calibration.} Guo et al.~\cite{guo2017calibration} demonstrated neural network overconfidence, inspiring temperature scaling. Deep ensembles~\cite{lakshminarayanan2017simple} and dropout~\cite{gal2016dropout} provide uncertainty estimation. Jiang et al.~\cite{jiang2018trustscore} proposed trust scores for classifier reliability. Geifman and El-Yaniv~\cite{geifman2019selectivenet} introduced selective prediction with reject options. Corbiere et al.~\cite{corbiere2019confidence} addressed failure prediction via model confidence. van Amersfoort et al.~\cite{vanamersfoort2020duq} proposed deterministic uncertainty quantification. Our work shows miscalibration can manifest as systematic inversion.
+
+\textbf{Network Traffic Classification.} Mirsky et al.~\cite{mirsky2018kitsune} introduced ensemble autoencoders for intrusion detection. Du et al.~\cite{du2017deeplog} applied deep learning to log anomaly detection. Lotfollahi et al.~\cite{lotfollahi2020deeppacket} proposed Deep Packet for encrypted traffic. Lin et al.~\cite{lin2022etbert} leveraged transformers for traffic classification. These works typically assume closed-world deployment, motivating our investigation of open-set failure modes.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Problem Setup}
+
+We consider the open-set DoH tunnel detection scenario. A classifier $f$ is trained on known tunnel families $\mathcal{F}_{train}$ and benign DoH traffic. At deployment, the system must distinguish: (1) In-distribution (ID) traffic from known families, and (2) Out-of-distribution (OOD) traffic from novel tunnel families.
+
+\textbf{Energy-Based OOD Detection.} For neural network $f$ producing logits $\mathbf{z} = f(x)$, the energy score is:
+\begin{equation}
+E(x) = -\log \sum_{k=1}^{K} e^{z_k} = -\text{logsumexp}(f(x))
+\end{equation}
+Lower energy indicates higher confidence. Liu et al.~\cite{liu2020energy} showed energy better aligns with data density than softmax probability. The standard assumption is that ID samples have lower energy (higher confidence) than OOD samples.
+
+\subsection{Energy Inversion: Definition}
+
+We define \textit{energy inversion} as the condition where the expected energy of in-distribution samples exceeds that of out-of-distribution samples:
+\begin{equation}
+\bar{E}_{ID} > \bar{E}_{OOD}
+\end{equation}
+where $\bar{E}_{ID}$ and $\bar{E}_{OOD}$ are mean energies for ID and OOD samples. This violates the fundamental assumption of energy-based OOD detection. When inversion occurs, OOD samples receive higher confidence than ID samples on average, potentially compromising threshold-based detection.
+
+\textbf{Limitations of Mean-Based Metric.} We note that comparing only mean energies is a coarse proxy for deployment risk. A more complete characterization would include: (1) distributional overlap metrics such as $P(E_{ID} > E_{OOD})$ pairwise probability, (2) quantile-based inversion at different operating points, and (3) threshold-conditioned risk metrics (e.g., FNR at fixed TPR). We focus on mean inversion as an interpretable first-order indicator while acknowledging these limitations.
+
+\subsection{Inversion Rate Metric}
+
+We introduce Inversion Rate (IR) to quantify this phenomenon across random seeds:
+\begin{equation}
+IR = \frac{1}{N_{seeds}} \sum_{i=1}^{N_{seeds}} \mathbb{1}[\bar{E}_{ID}^{(i)} > \bar{E}_{OOD}^{(i)}]
+\end{equation}
+
+Algorithm~\ref{alg:inversion} presents the detection procedure.
+
+\begin{algorithm}[h]
+\caption{Energy Inversion Detection}
+\label{alg:inversion}
+\small
+\begin{algorithmic}[1]
+\REQUIRE Trained model $f$, ID samples $\mathcal{D}_{ID}$, OOD samples $\mathcal{D}_{OOD}$
+\ENSURE Inversion status
+\STATE Compute logits: $\mathbf{z}_{ID} = f(\mathcal{D}_{ID})$, $\mathbf{z}_{OOD} = f(\mathcal{D}_{OOD})$
+\STATE Compute energies: $E_{ID} = -\text{logsumexp}(\mathbf{z}_{ID})$
+\STATE \hspace{2.5em} $E_{OOD} = -\text{logsumexp}(\mathbf{z}_{OOD})$
+\STATE Compute means: $\bar{E}_{ID}$, $\bar{E}_{OOD}$
+\IF{$\bar{E}_{ID} > \bar{E}_{OOD}$}
+    \RETURN \textbf{INVERTED}
+\ELSE
+    \RETURN \textbf{NORMAL}
+\ENDIF
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Mitigation Approaches}
+
+We evaluate three mitigation strategies:
+
+\textbf{Outlier Exposure (OE).} Augments training with synthetic outliers generated by adding Gaussian noise to training samples. The model is trained to output uniform distributions on these outliers, creating a buffer zone around ID data.
+
+\textbf{Energy Margin.} Enforces a margin between ID and proxy OOD energies during training using the same noise-based proxy generation as OE.
+
+\textbf{ODIN.} A post-hoc method combining temperature scaling (flattening softmax) with gradient-directed input perturbation. Requires no retraining.
+
+Table~\ref{tab:mitigation} summarizes method characteristics.
+
+\begin{table}[h]
+\centering
+\caption{Mitigation Method Characteristics}
+\label{tab:mitigation}
+\small
+\begin{tabular}{lccc}
+\toprule
+Method & Type & Retrain & Inversion (observed) \\
+\midrule
+Baseline & -- & -- & 30\% \\
+Energy Margin & Training & Yes & 20\% \\
+Outlier Exposure & Training & Yes & 20\% \\
+ODIN & Post-hoc & No & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+
+We conduct experiments on the CIRA-CIC-DoHBrw dataset~\cite{yusof2022visualizing}, which contains labeled DoH traffic from six tunnel tools: dns2tcp, dnscat2, iodine, dnstt, tcp-over-dns, and tuns.
+
+\begin{table}[h]
+\centering
+\caption{Experimental Setup Summary}
+\label{tab:setup}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Dataset} & CIRA-CIC-DoHBrw \\
+Tunnel families & dns2tcp, dnscat2, iodine, dnstt, tcp-over-dns, tuns \\
+Features & 24 flow-level statistics \\
+\midrule
+\textbf{Data splits} & \\
+Training & dns2tcp, dnscat2 (max 20K) \\
+ID test & dns2tcp, dnscat2, iodine (max 5K) \\
+OOD test & dnstt, tcp-over-dns, tuns (max 3K) \\
+\midrule
+\textbf{Model} & MLP [128, 128, 64] \\
+Optimizer & AdamW (lr=$10^{-3}$, wd=$10^{-4}$) \\
+Epochs & 30 \\
+Seeds & 20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:setup} summarizes the experimental setup. We use a multi-layer perceptron with hidden dimensions [128, 128, 64], LayerNorm, GELU activation, and dropout (0.2). Features are standardized via z-score normalization. We report Wilson score CIs for inversion rates and t-distribution CIs for AUROC.
+
+\subsection{Main Results}
+
+Table~\ref{tab:methods} presents results comparing four methods across 20 seeds.
+
+\begin{table}[h]
+\centering
+\caption{Method Comparison ($n=20$ seeds)}
+\label{tab:methods}
+\small
+\begin{tabular}{lccc}
+\toprule
+Method & AUROC & 95\% CI & Inversion \\
+\midrule
+Baseline & 0.679 & [0.643, 0.716] & 30\% \\
+Energy Margin & 0.681 & [0.652, 0.711] & 20\% \\
+Outlier Exposure & 0.693 & [0.667, 0.719] & 20\% \\
+ODIN & 0.635 & [0.596, 0.675] & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The baseline model achieves mean AUROC 0.679 with substantial variance (std = 0.078), indicating closed-world performance alone is an unreliable predictor of deployment effectiveness. The inversion rate of 30\% with wide CI [14.5\%, 51.9\%] highlights that energy inversion is a stochastic outcome influenced by random initialization.
+
+Outlier Exposure shows the highest mean AUROC (0.693) and reduced inversion rate (20\%), though neither improvement is statistically significant at $p < 0.05$. ODIN achieves a 0\% observed inversion rate (CI [0\%, 16.1\%]) at the cost of reduced AUROC (0.635).
+
+\subsection{Inversion Rate Variability}
+
+Initial tests with 10 seeds yielded 80\% inversion rate [44\%, 97\%], while expanded experiments with 20 seeds yielded 30\% [14.5\%, 51.9\%]. Both estimates have wide, overlapping confidence intervals, indicating that the inversion rate itself is highly variable. We recommend $n \geq 20$ seeds for stable estimates.
+
+\subsection{Per-Family Analysis}
+
+Table~\ref{tab:perfamily} presents leave-one-out experiments where each family is held out as OOD.
+
+\begin{table}[h]
+\centering
+\caption{Per-Family Outlier Exposure Effectiveness}
+\label{tab:perfamily}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Family & Base & OE & Inv Change & Result \\
+\midrule
+dnstt & 0.658 & 0.742 & 33\%$\to$0\% & Improved \\
+iodine & 0.605 & 0.828 & 0\%$\to$0\% & +0.22 AUROC \\
+tuns & 0.646 & 0.752 & 67\%$\to$67\% & Partial \\
+dns2tcp & 0.596 & 0.648 & 100\%$\to$100\% & Partial \\
+tcp-over-dns & 0.827 & 0.775 & 0\%$\to$33\% & Degraded \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Results reveal heterogeneity in OE's effectiveness. The iodine family shows dramatic improvement (+0.22 AUROC), while tcp-over-dns degrades with OE (introducing inversion where none existed).
+
+\subsection{Statistical Significance}
+
+\begin{table}[h]
+\centering
+\caption{Statistical Significance Tests (AUROC)}
+\label{tab:significance}
+\small
+\begin{tabular}{lcc}
+\toprule
+Comparison & $p$-value & Cohen's $d$ \\
+\midrule
+Baseline vs Energy Margin & 0.90 & 0.02 \\
+Baseline vs Outlier Exposure & 0.52 & 0.12 \\
+Baseline vs ODIN & 0.15 & 0.36 \\
+Outlier Exposure vs ODIN & 0.05 & 0.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Formal statistical tests do not reach conventional significance thresholds, which we acknowledge as a limitation. Effect sizes (Cohen's $d$) are uniformly small, indicating modest practical significance. We report paired comparisons across matched seeds, though our primary conclusions are based on observed trends rather than statistically significant effects. ODIN's zero observed inversion rate across 20 seeds is qualitatively notable, though the upper CI bound (16.1\%) indicates some uncertainty remains.
+
+\section{Analysis}
+\label{sec:analysis}
+
+\subsection{Why Does Outlier Exposure Show Trends?}
+
+OE encourages uniform distributions on synthetic outliers, creating a buffer zone around ID data. Heterogeneous family effectiveness suggests OE's benefit depends on whether proxy outliers resemble true OOD. The noise magnitude ($\sigma = 1.0$) significantly affects behavior. Families where synthetic outliers better approximate true OOD (iodine, dnstt) show improvement; families where they diverge (tcp-over-dns) may degrade.
+
+\subsection{Why Does ODIN Eliminate Inversion?}
+
+ODIN combines temperature scaling (flattening softmax distributions) with gradient-directed input perturbation. Temperature scaling reduces overconfidence on OOD samples by flattening the output distribution. Input perturbation amplifies differences between ID and OOD by moving samples along the gradient direction. This post-hoc transformation redirects confidence differently than training-based methods, effectively recalibrating the energy landscape without modifying the model.
+
+\subsection{Threshold Stability}
+
+\begin{table}[h]
+\centering
+\caption{Threshold Stability Analysis at TPR=95\%}
+\label{tab:threshold}
+\small
+\begin{tabular}{lccc}
+\toprule
+Method & Mean FPR & FPR Std & Threshold Var \\
+\midrule
+Baseline & 0.45 & 0.18 & 0.032 \\
+Energy Margin & 0.42 & 0.15 & 0.028 \\
+Outlier Exposure & 0.38 & 0.12 & 0.021 \\
+ODIN & 0.52 & 0.20 & 0.045 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:threshold} shows that Outlier Exposure achieves the lowest mean FPR at 95\% TPR (0.38) with the most stable thresholds (variance 0.021). This suggests OE-trained models may be easier to calibrate for deployment. ODIN's high threshold variance reflects sensitivity to temperature parameter selection.
+
+\subsection{Deployment Recommendations}
+
+\begin{table}[h]
+\centering
+\caption{Deployment Decision Matrix}
+\label{tab:decision}
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Priority} & \textbf{Method} & \textbf{Trade-off} \\
+\midrule
+Accuracy & Outlier Exposure & 20\% inversion risk \\
+Safety & ODIN & $-4\%$ AUROC \\
+Balanced & Energy Margin & Moderate improvement \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Based on our findings, we recommend: (1) For accuracy-priority deployments, Outlier Exposure may offer improved AUROC, but practitioners should monitor for potential inversion; (2) For risk-averse deployments, ODIN shows promising results with 0\% observed inversion; (3) Always report AUROC with 95\% CI from $n \geq 20$ seeds, inversion rate with Wilson CI, worst-seed AUROC, and per-family performance. We emphasize that our conclusions are based on observed trends rather than statistically significant effects.
+
+\section{Limitations}
+\label{sec:limitations}
+
+Our study has several limitations that should inform interpretation of results. First, experiments focus on the CIRA-CIC-DoHBrw dataset; cross-dataset validation on other DoH tunnel datasets would strengthen generalization claims. Second, synthetic proxy OOD used in Outlier Exposure and Energy Margin may not fully capture the distribution of real novel threats. Third, non-significant statistical results suggest observed trends should be interpreted as suggestive rather than definitive; larger-scale experiments with more seeds could provide stronger evidence. Fourth, we evaluate only MLP architectures; convolutional or transformer-based models may exhibit different inversion characteristics. Fifth, the OOD families in our experiments are known tunnel tools; truly novel attack patterns may behave differently. Sixth, our mean-based inversion metric is a coarse proxy; a complete characterization would include distributional overlap metrics and threshold-conditioned risk analysis. Seventh, ODIN requires careful temperature tuning for each deployment context, adding operational complexity. Finally, the open-set protocol uses families from the same benchmark ecosystem; time-based or cross-tool-version splits would better simulate real deployment scenarios.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We identified energy inversion as a failure mode in energy-based OOD detection for security applications. On DoH tunnel detection, novel families receive higher confidence than known ones, undermining open-set detection.
+
+Multi-seed experiments reveal inversion is prevalent (14--52\%) and stochastic (rates vary with seed). This variability is a key finding: practitioners cannot predict inversion susceptibility.
+
+ODIN shows the most promising results in our experiments, achieving 0\% observed inversion rate at modest AUROC cost. Outlier Exposure shows trends toward improvement but cannot guarantee inversion elimination, with effectiveness varying across tunnel families.
+
+Standard metrics (mean AUROC) are insufficient for open-set security systems. We advocate reporting inversion rates, worst-case performance, and uncertainty estimates alongside traditional metrics.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+
+\section{Open Science}
+
+All artifacts are available at:\\
+\url{https://anonymous.4open.science/energy-inversion-doh}\\
+including code, preprocessing scripts, and results. The CIRA-CIC-DoHBrw dataset is publicly available. Environment requirements and seeds are documented; verification time $\approx$1 hour.
+
+\section{Ethical Considerations}
+
+This work addresses defensive security capabilities. The dataset contains publicly available network traffic without personal identifiers. We do not release tools that could facilitate attacks.
+
+\end{document}

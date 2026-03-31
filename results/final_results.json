@@ -1,0 +1,82 @@
+[
+  {
+    "seed": 42,
+    "use_grl": true,
+    "val_auc": 1.0,
+    "auroc_energy": 0.9121736507936509,
+    "auroc_knn": 0.8744488492063492,
+    "auroc_combined": 0.8990364285714285
+  },
+  {
+    "seed": 123,
+    "use_grl": true,
+    "val_auc": 1.0,
+    "auroc_energy": 0.9034143452380953,
+    "auroc_knn": 0.5726332539682539,
+    "auroc_combined": 0.9036747222222222
+  },
+  {
+    "seed": 456,
+    "use_grl": true,
+    "val_auc": 1.0,
+    "auroc_energy": 0.848888492063492,
+    "auroc_knn": 0.7910297222222222,
+    "auroc_combined": 0.8921889682539683
+  },
+  {
+    "seed": 789,
+    "use_grl": true,
+    "val_auc": 1.0000000000000002,
+    "auroc_energy": 0.9248184722222221,
+    "auroc_knn": 0.7664034920634921,
+    "auroc_combined": 0.9102199603174602
+  },
+  {
+    "seed": 1024,
+    "use_grl": true,
+    "val_auc": 1.0,
+    "auroc_energy": 0.8549039880952382,
+    "auroc_knn": 0.7147665476190477,
+    "auroc_combined": 0.8859005158730158
+  },
+  {
+    "seed": 42,
+    "use_grl": false,
+    "val_auc": 0.9999998888888889,
+    "auroc_energy": 0.8795535714285714,
+    "auroc_knn": 0.8970466666666667,
+    "auroc_combined": 0.9038252380952381
+  },
+  {
+    "seed": 123,
+    "use_grl": false,
+    "val_auc": 1.0,
+    "auroc_energy": 0.8961094444444444,
+    "auroc_knn": 0.885828373015873,
+    "auroc_combined": 0.8917442857142858
+  },
+  {
+    "seed": 456,
+    "use_grl": false,
+    "val_auc": 0.9999998888888889,
+    "auroc_energy": 0.19173045634920638,
+    "auroc_knn": 0.8903739285714286,
+    "auroc_combined": 0.27917071428571427
+  },
+  {
+    "seed": 789,
+    "use_grl": false,
+    "val_auc": 1.0,
+    "auroc_energy": 0.9094109325396826,
+    "auroc_knn": 0.9021740873015873,
+    "auroc_combined": 0.9122581349206349
+  },
+  {
+    "seed": 1024,
+    "use_grl": false,
+    "val_auc": 0.9999931111111111,
+    "auroc_energy": 0.1907739087301587,
+    "auroc_knn": 0.8991383730158732,
+    "auroc_combined": 0.2820749603174604
+  }
+]
